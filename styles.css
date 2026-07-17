@@ -247,13 +247,17 @@ h1 em, h2 em { color: var(--acid); font-style: normal; }
 .scan-checklist label { display: flex; gap: 10px; align-items: center; color: var(--paper-dim); font: 10px var(--mono); text-transform: uppercase; cursor: pointer; }
 .scan-checklist input { accent-color: var(--acid); }
 .answer-panel { max-height: 0; overflow: hidden; opacity: 0; transition: max-height .5s, opacity .4s, margin .4s; }
-.answer-panel.visible { max-height: 260px; margin-top: 30px; opacity: 1; }
+.answer-panel.visible { max-height: 620px; margin-top: 30px; opacity: 1; }
 .answer-panel > div { display: inline-flex; flex-direction: column; min-width: 110px; margin-right: 18px; padding: 12px; border: 1px solid var(--line); }
 .answer-panel small { color: var(--paper-dim); font: 8px var(--mono); text-transform: uppercase; }
 .answer-panel strong { margin-top: 5px; font: 900 23px var(--mono); }
 .answer-panel > div:nth-child(1) strong { color: var(--orange); }
 .answer-panel > div:nth-child(2) strong { color: var(--acid); }
 .answer-panel p { color: var(--paper-dim); font-size: 15px; line-height: 1.5; }
+.mistake-breakdown { display:grid; gap:12px; margin-top:18px; border-top:1px solid var(--line); padding-top:14px; }
+.mistake-breakdown > div { border-left:2px solid var(--acid); padding-left:12px; }
+.mistake-breakdown small { color:var(--acid); text-transform:uppercase; letter-spacing:.12em; font-size:10px; }
+.mistake-breakdown p { margin:5px 0 0; font-size:13px; line-height:1.55; color:var(--paper); }
 
 .clock-lab { padding: 135px 0; color: var(--ink); background: var(--acid); }
 .clock-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 90px; }

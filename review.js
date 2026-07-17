@@ -118,6 +118,37 @@ function reviewMessage(text) {
   if (prompt) prompt.textContent = text;
 }
 
+function mistakeDiagnosis(item) {
+  const family = item.family.toLowerCase();
+  const isMate = family.includes("mate");
+  const side = item.side === "White" ? "White" : "Black";
+  if (family.includes("opening")) return {
+    what: `${side} spent a move on ${item.played} while the position still needed development or a central decision.`,
+    why: `${item.best} keeps the position coordinated. ${item.played} gives the opponent a free tempo and makes the next threat harder to answer.`,
+    rule: "In the opening, ask: can I develop, take the centre, or solve a concrete threat? Do not play a familiar move on autopilot."
+  };
+  if (family.includes("loose") || family.includes("capture")) return {
+    what: `The move ${item.played} left a piece, exchange, or tactical square vulnerable to the opponent’s reply ${item.reply || "the next move"}.`,
+    why: `${item.best} addresses the tactical detail first. Your move changed the defenders before checking what the opponent could capture.`,
+    rule: "Before committing, make a one-second blunder scan: what became loose, what checks and captures does the opponent have?"
+  };
+  if (family.includes("time") || family.includes("clock")) return {
+    what: `With ${item.clock == null ? "limited time" : `${Math.floor(item.clock / 60)}:${String(Math.floor(item.clock % 60)).padStart(2, "0")} left`}, you chose ${item.played} without resolving the position’s forcing features.`,
+    why: `${item.best} is the concrete move. The clock made calculation feel expensive, but the position demanded a short checks-captures-threats scan.`,
+    rule: "When low on time, simplify the scan—not the discipline: checks, captures, threats, then move."
+  };
+  if (isMate) return {
+    what: `This was a forcing position. ${item.played} missed the immediate tactical point, allowing ${item.reply || "a decisive reply"}.`,
+    why: `${item.best} changes the result because it gives check, wins material, or stops the mating net. The evaluation swung to ${item.lossLabel}.`,
+    rule: "At every forcing moment, look for checks first. A missed check is often more important than a quiet positional improvement."
+  };
+  return {
+    what: `${item.played} changed the position in a way that exposed your king, dropped material, or gave up the initiative.`,
+    why: `${item.best} preserves the tactical resource. Your move allowed the opponent’s reply ${item.reply || "to gain the advantage"}, turning a playable position into ${item.lossLabel}.`,
+    rule: "Name the opponent’s threat before choosing your plan. If you cannot name it, spend one more scan on forcing moves."
+  };
+}
+
 function reviewClickSquare(square) {
   if (reviewFrame > 0) return;
   const piece = reviewPosition[square];
@@ -172,6 +203,10 @@ function loadReview(index) {
   document.querySelector("#played-move").textContent = reviewDrill.played;
   document.querySelector("#best-move").textContent = reviewDrill.best;
   document.querySelector("#answer-explanation").textContent = `${reviewDrill.lossLabel} here. Your move was ${reviewDrill.played}; the engine prefers ${reviewDrill.best}.`;
+  const diagnosis = mistakeDiagnosis(reviewDrill);
+  document.querySelector("#mistake-what").textContent = diagnosis.what;
+  document.querySelector("#mistake-why").textContent = diagnosis.why;
+  document.querySelector("#mistake-rule").textContent = diagnosis.rule;
   document.querySelector("#answer-panel")?.classList.remove("visible");
   document.querySelector("#reveal-answer").textContent = "Reveal best move";
   renderReviewBoard();

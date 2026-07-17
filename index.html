@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A personalized chess training lab built from fdasfdoij's complete Chess.com archive." />
+    <title>Second Sight — fdasfdoij's Chess Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Second Sight home">
+        <span class="brand-mark">SS</span>
+        <span><strong>SECOND SIGHT</strong><small>FDASFDOIJ / CHESS LAB</small></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#diagnosis">Diagnosis</a>
+        <a href="#trainer">Trainer</a>
+        <a href="#repertoire">Openings</a>
+        <a href="#plan">Plan</a>
+      </nav>
+      <div class="live-pill"><span></span> archive analyzed</div>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span>9,038</span> games. One repeatable fix.</p>
+          <h1>You already see the move.<br /><em>You play before checking it.</em></h1>
+          <p class="hero-deck">A personalized training system made from every downloadable game on your account—not generic lessons, not a handful of examples.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#trainer">Start mistake replay <span>↘</span></a>
+            <button class="button button-ghost" id="sound-toggle" type="button" aria-pressed="false">Focus mode <span>◎</span></button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="1">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-board-wrap">
+            <div class="clock-halo">
+              <svg viewBox="0 0 120 120" role="img" aria-label="Rapid clock usage">
+                <circle class="clock-track" cx="60" cy="60" r="52"></circle>
+                <circle class="clock-progress" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <span class="clock-label"><b id="hero-clock">8:26</b><small>left in median<br />rapid loss</small></span>
+            </div>
+            <div class="mini-board" id="hero-board" aria-hidden="true"></div>
+          </div>
+          <div class="floating-tag tag-a"><span>01</span> Check</div>
+          <div class="floating-tag tag-b"><span>02</span> Capture</div>
+          <div class="floating-tag tag-c"><span>03</span> Threat</div>
+        </div>
+
+        <div class="hero-stats reveal" data-delay="2">
+          <article><span class="metric-number" data-count="9038">0</span><small>games processed</small></article>
+          <article><span class="metric-number" data-count="17">0</span><small>active months</small></article>
+          <article><span class="metric-number" data-count="1634">0</span><small>current rapid</small></article>
+          <article><span class="metric-number" data-count="0" data-decimal="true">0</span><small>excuses needed</small></article>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="Core training reminder">
+        <div class="marquee-track">
+          <span>SCAN BEFORE MOVE</span><i>◆</i><span>CHECKS</span><i>◆</i><span>CAPTURES</span><i>◆</i><span>THREATS</span><i>◆</i><span>SCAN BEFORE MOVE</span><i>◆</i><span>CHECKS</span><i>◆</i><span>CAPTURES</span><i>◆</i><span>THREATS</span><i>◆</i>
+        </div>
+      </section>
+
+      <section class="section-shell diagnosis" id="diagnosis">
+        <div class="section-heading reveal">
+          <p class="eyebrow">01 / The diagnosis</p>
+          <h2>Your rating problem is a <em>decision loop</em>, not a knowledge gap.</h2>
+          <p>The full archive separates old habits from current form. Use the filters to see how the same loop changes by time control.</p>
+        </div>
+
+        <div class="filter-row reveal" role="group" aria-label="Time control filter">
+          <button class="filter active" data-filter="all" type="button">All games</button>
+          <button class="filter" data-filter="rapid" type="button">Rapid</button>
+          <button class="filter" data-filter="blitz" type="button">Blitz</button>
+          <button class="filter" data-filter="bullet" type="button">Bullet</button>
+        </div>
+
+        <div class="diagnosis-grid">
+          <article class="data-card score-card reveal">
+            <div class="card-kicker"><span>PERFORMANCE</span><span id="period-label">FULL ARCHIVE</span></div>
+            <div class="score-ring" id="score-ring"><span><b id="score-value">—</b><small>score rate</small></span></div>
+            <div class="record-row"><span><b id="wins-value">—</b> wins</span><span><b id="draws-value">—</b> draws</span><span><b id="losses-value">—</b> losses</span></div>
+          </article>
+
+          <article class="data-card timeline-card reveal" data-delay="1">
+            <div class="card-kicker"><span>RATING PATH</span><span>MONTH BY MONTH</span></div>
+            <svg class="rating-chart" id="rating-chart" viewBox="0 0 700 260" preserveAspectRatio="none" aria-label="Rating trend chart"></svg>
+            <div class="chart-legend"><span><i class="rapid-dot"></i>Rapid</span><span><i class="blitz-dot"></i>Blitz</span><span><i class="bullet-dot"></i>Bullet</span></div>
+          </article>
+
+          <article class="data-card tempo-card reveal">
+            <div class="card-kicker"><span>CLOCK BEHAVIOR</span><span>MEDIAN</span></div>
+            <div class="tempo-visual">
+              <div class="tempo-bar"><span id="tempo-used"></span><i class="tempo-marker"></i></div>
+              <div class="tempo-labels"><span>10:00</span><strong id="tempo-copy">Loading…</strong><span>0:00</span></div>
+            </div>
+            <p id="tempo-insight">The clock analysis is loading.</p>
+          </article>
+
+          <article class="data-card mistakes-card reveal" data-delay="1">
+            <div class="card-kicker"><span>REPEAT OFFENDERS</span><span>VERIFIED</span></div>
+            <div class="mistake-bars" id="mistake-bars"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="habit-loop">
+        <div class="section-shell loop-inner">
+          <div class="section-heading reveal">
+            <p class="eyebrow">02 / Break the loop</p>
+            <h2>Replace impulse with a <em>five-second ritual.</em></h2>
+          </div>
+          <div class="loop-path reveal">
+            <article><span>1</span><small>Opponent moved</small><strong>Freeze</strong><p>Hands off the piece. One breath.</p></article>
+            <div class="loop-arrow">→</div>
+            <article><span>2</span><small>Scan forcing moves</small><strong>C · C · T</strong><p>Checks, captures, threats—for both sides.</p></article>
+            <div class="loop-arrow">→</div>
+            <article><span>3</span><small>Choose a candidate</small><strong>Preview</strong><p>Imagine their strongest reply.</p></article>
+            <div class="loop-arrow">→</div>
+            <article><span>4</span><small>Final safety check</small><strong>Commit</strong><p>Only move when the piece survives.</p></article>
+          </div>
+          <button class="ritual-button" id="ritual-button" type="button"><span>Practice the ritual</span><i>5</i></button>
+        </div>
+      </section>
+
+      <section class="section-shell trainer" id="trainer">
+        <div class="section-heading reveal">
+          <p class="eyebrow">03 / Mistake replay</p>
+          <h2>Train on positions taken from <em>your own games.</em></h2>
+          <p>Each drill is a recurring pattern found by the engine. Read the position, run the ritual, then reveal the move.</p>
+        </div>
+
+        <div class="review-toolbar reveal">
+          <div class="review-filters" role="group" aria-label="Mistake library filter">
+            <button class="review-filter active" data-review-filter="all" type="button">All costly</button>
+            <button class="review-filter" data-review-filter="recent" type="button">Recent</button>
+            <button class="review-filter" data-review-filter="rapid" type="button">Rapid</button>
+            <button class="review-filter" data-review-filter="mate" type="button">Mates</button>
+            <button class="review-filter" data-review-filter="opening" type="button">Openings</button>
+          </div>
+          <span class="review-count" id="review-count">156 positions</span>
+        </div>
+        <div class="trainer-shell review-shell reveal">
+          <aside class="drill-list" id="drill-list" aria-label="Training positions"></aside>
+          <div class="board-stage">
+            <div class="board-meta">
+              <span id="drill-label">Pattern 01</span>
+              <a id="game-link" href="#" target="_blank" rel="noreferrer">Open original game ↗</a>
+            </div>
+            <div class="review-board-row">
+              <div class="eval-bar" aria-label="Evaluation bar"><i id="eval-fill"></i><b id="eval-score">0.0</b></div>
+              <div class="chessboard" id="trainer-board" aria-label="Chess training board"></div>
+            </div>
+            <div class="review-controls">
+              <button id="review-reset" type="button">Reset</button>
+              <button id="review-prev" type="button">← Previous</button>
+              <button id="review-autoplay" type="button">▶ Replay line</button>
+              <button id="review-next" type="button">Next →</button>
+            </div>
+            <div class="review-line" id="review-line" aria-label="Engine variation"></div>
+            <div class="board-caption"><span id="side-to-move">White to move</span><span id="drill-clock">10:00</span></div>
+          </div>
+          <div class="drill-panel">
+            <p class="drill-family" id="drill-family">Tactical vision</p>
+            <h3 id="drill-title">Find the move you missed.</h3>
+            <p id="drill-prompt">Run checks, captures, and threats before revealing the answer.</p>
+            <div class="scan-checklist">
+              <label><input type="checkbox" /><span>Opponent checks scanned</span></label>
+              <label><input type="checkbox" /><span>Captures compared</span></label>
+              <label><input type="checkbox" /><span>Loose pieces found</span></label>
+            </div>
+            <button class="button button-primary reveal-answer" id="reveal-answer" type="button">Reveal best move</button>
+            <div class="answer-panel" id="answer-panel" aria-live="polite">
+              <div><small>You played</small><strong id="played-move">—</strong></div>
+              <div><small>Stronger</small><strong id="best-move">—</strong></div>
+              <p id="answer-explanation"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="clock-lab">
+        <div class="section-shell clock-grid">
+          <div class="clock-copy reveal">
+            <p class="eyebrow">04 / Clock lab</p>
+            <h2>Use the time you already paid for.</h2>
+            <p>Your rapid losses often end with most of the clock untouched. This simulator teaches a healthier pace.</p>
+            <div class="pace-targets">
+              <span><small>Move 10</small><b>≤ 9:00</b></span>
+              <span><small>Move 20</small><b>≈ 7:00</b></span>
+              <span><small>Move 30</small><b>≈ 4:30</b></span>
+            </div>
+          </div>
+          <div class="clock-simulator reveal" data-delay="1">
+            <div class="digital-clock" id="digital-clock">10:00.0</div>
+            <div class="clock-status" id="clock-status">Your move. Don’t rush.</div>
+            <div class="clock-actions">
+              <button id="clock-start" type="button">Start</button>
+              <button id="clock-scan" type="button">I scanned C·C·T</button>
+              <button id="clock-reset" type="button">Reset</button>
+            </div>
+            <div class="scan-meter"><span id="scan-meter-fill"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-shell repertoire" id="repertoire">
+        <div class="section-heading reveal">
+          <p class="eyebrow">05 / Repertoire repair</p>
+          <h2>Keep what works. Remove the <em>automatic moves.</em></h2>
+        </div>
+        <div class="repertoire-grid" id="repertoire-grid"></div>
+      </section>
+
+      <section class="section-shell plan" id="plan">
+        <div class="section-heading reveal">
+          <p class="eyebrow">06 / 28-day reset</p>
+          <h2>A plan measured in <em>behaviors</em>, not hope.</h2>
+        </div>
+        <div class="week-tabs" role="tablist" aria-label="Training weeks">
+          <button class="week-tab active" data-week="0" type="button">Week 01</button>
+          <button class="week-tab" data-week="1" type="button">Week 02</button>
+          <button class="week-tab" data-week="2" type="button">Week 03</button>
+          <button class="week-tab" data-week="3" type="button">Week 04</button>
+        </div>
+        <div class="week-panel reveal" id="week-panel"></div>
+      </section>
+
+      <section class="final-cta">
+        <div class="section-shell reveal">
+          <p class="eyebrow">The rule that changes everything</p>
+          <h2>Fast is not the same as <em>clear.</em></h2>
+          <p>Every game begins with one promise: I will look once more before I move.</p>
+          <a class="button button-primary" href="#trainer">Replay a mistake <span>↑</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>SECOND SIGHT / PERSONAL CHESS LAB</span>
+      <span>Built from fdasfdoij’s complete public archive</span>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="mistakes.js"></script>
+    <script src="app.js"></script>
+    <script src="review.js"></script>
+  </body>
+</html>
